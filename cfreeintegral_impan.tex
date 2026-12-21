@@ -76,6 +76,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%% Put your macros here:
+\usepackage[colorlinks=true,urlcolor=black,anchorcolor=black,citecolor=black,linkcolor=black]{hyperref}
 
 \usepackage{tikz,pgfplots,pgfplotstable}
 \pgfplotsset{compat=1.16}
@@ -512,7 +513,7 @@ case of two variables, but the method has a straightforward generalization to
 multivariables. Our main tools are the same as in
 \cite{LehnerSzpojankowski:2023:freeint1}
 where we studied polynomials in free variables:
-\begin{itemize}
+\begin{itemize}[leftmargin=*]
  \item
   derivations on the free algebra which translate combinatorial
   recursions for Boolean cumulants into effective algebraic identities
@@ -650,7 +651,7 @@ We will assume throughout that the second state $\psi$ is tracial.
 
 
 \begin{definition}
-  \begin{enumerate}[label=(\roman*)]
+  \begin{enumerate}[label=(\roman*), leftmargin=*]
    \item []
    \item 
   A family of subalgebras $(\alg{A}_i)_{i\in I}$ of a noncommutative probability space $(\alg{M},\psi)$ is called \emph{free} or \emph{free independent} if
@@ -737,8 +738,9 @@ This is even more true for non-commuting ones. In the present paper we will deal
     $$
     L_{V}( a_1,a_2,\ldots,a_n)    := L_s(a_{i_1},a_{i_2},\ldots,a_{i_s}).
     $$
-    This notation applies to linear functionals as well by setting
-     $\varphi_n(b_1,b_2,\ldots,b_n):=\varphi(b_1b_2\cdots b_n).$ 
+    Setting
+     $\varphi_n(b_1,b_2,\ldots,b_n):=\varphi(b_1b_2\cdots b_n)$ 
+     this notation applies to linear functionals as well.
    \item Both $\NC(n)$ and $\IntPart(n)$ are lattices with respect to
     the \emph{reversed refinement order}:
     two partitions $\pi$ and $\rho$ of $[n]$ satisfy the relation $\pi\leq\rho$ 
@@ -931,9 +933,10 @@ in particular:
    \item []
     
    \item 
-    Let $(\alg{M},\psi)$ be a noncommutative probability space and
-    $(r^\psi_n)_{n\geq1},(\beta_n^\psi)_{n\geq1}$ be the sequences of free and
-    Boolean cumulant functionals, respectively. Then
+    Let $(\alg{M},\psi)$ be a noncommutative probability space with
+    free and
+    Boolean cumulant functionals
+    $(r^\psi_n)_{n\geq1}$, $(\beta_n^\psi)_{n\geq1}$,  respectively. Then
     \begin{equation}
       \label{eq:beta=sumNCirrpi}
       \beta_n^{\psi}(a_1,a_2,\dots,a_n) = \sum_{\pi\in\NCirr(n)}    r_\pi^{\psi}(a_1,a_2,\dots,a_n)
@@ -952,12 +955,15 @@ in particular:
     cumulants as follows:
     \begin{equation}
       \label{eq:betaphi=sumNCirrpi}
-      \beta_n^{\varphi}(a_1,a_2,\dots,a_n) = \sum_{\pi\in\NCirr(n)}
+      \begin{multlined}
+        \beta_n^{\varphi}(a_1,a_2,\dots,a_n) \\
+        = \sum_{\pi\in\NCirr(n)}
       \prod_{V\in \OB(\pi)}
       r_V^{\varphi,\psi}(a_1,a_2,\dots,a_n)
       \prod_{W\in \IB(\pi)}
       r_W^{\psi}(a_1,a_2,\dots,a_n)
       .
+      \end{multlined}
     \end{equation}
     \begin{proof}
       We note that \eqref{eq:betaphi=sumNCirrpi}
@@ -1212,8 +1218,12 @@ this time the closure operator being $c(\pi)=\pi\vee\rho$.
   then
   \begin{equation}
    \label{eq:BoolProd}
-    \beta_{m+1}(a_1a_2\cdots a_{d_1},a_{d_1+1}a_{d_1+2}\cdots a_{d_2},\ldots,a_{d_{m}+1}a_{d_{m}+2}\cdots a_{n})
+   \begin{multlined}
+    \beta_{m+1}(a_1a_2\cdots a_{d_1},a_{d_1+1}a_{d_1+2}\cdots
+    a_{d_2},\ldots,a_{d_{m}+1}a_{d_{m}+2}\cdots a_{n})
+    \\
     =\sum_{\substack{\pi \in \IntPart(n)\\ \pi \vee \rho=1_n}}\beta_\pi(a_1,a_2,\ldots,a_n),
+   \end{multlined}
   \end{equation}
   where
   $\rho=\{\{1,2,\ldots,d_1\},\{d_1+1,d_1+2,\ldots,d_2\},\ldots,\{d_m+1,\ldots,n\}\}\in
@@ -1238,16 +1248,19 @@ The expansion \eqref{eq:BoolProd} has the following recursive reformulation
       \begin{equation}
     \label{eq:RecursiveBoolProd}
     \begin{multlined}
-      \beta_{m}(a_1a_2\cdots a_{d_1},a_{d_1+1}a_{d_1+2}\cdots a_{d_2},\ldots,a_{d_{m-1}+1}a_{d_{m-1}+2}\cdots a_{n})
+      % \beta_{m}(a_1a_2\cdots a_{d_1},a_{d_1+1}a_{d_1+2}\cdots
+      \beta_{m}(a_1a_2\cdots a_{d_1},a_{d_1+1}\cdots      
+      a_{d_2},\ldots,a_{d_{m-1}+1}\cdots a_{n})
       =
       \beta_{n}(a_1,a_2,\ldots, a_{n})
       \\
       + 
       \sum_{k=1}^m \sum_{d_{k-1}<j<d_k} 
-      \beta_{j}(a_1,a_2,\ldots,a_j)\beta_{m-k+1}(a_{j+1}%a_{j+2}
-      \cdots
-      a_{d_k},a_{d_k+1}%a_{d_k+2}
-      \dotsm a_{d_{k+1}},\ldots,a_{d_{m-1}+1}\cdots a_n).
+      \beta_{j}(a_1,a_2,\ldots,a_j)
+      \beta_{m-k+1}(a_{j+1}%a_{j+2}
+      \cdots a_{d_k}, \ldots %a_{d_k+1}%a_{d_k+2}
+      % \dotsm a_{d_{k+1}}
+      ,a_{d_{m-1}+1}\cdots a_n).
     \end{multlined}
   \end{equation}
 \end{corollary}
@@ -1362,7 +1375,9 @@ appear naturally in the generalization of \eqref{eq:betaphi=sumNCirrpi}.
 	Let $(\alg{M},\varphi,\psi)$ be a two-state noncommutative probability space,
 	fix $n \in \mathbb{N}$ and $\pi \in \NC(n)$. Then for every
 	$a_1,\ldots,a_n\in\alg{M}$ the nested two-state Boolean cumulants are given by
-	\[\beta_\pi^{\varphi,\psi}(a_1,a_2,\ldots,a_n)=\sum_{\rho\ll \pi}
+        \begin{multline*}
+          \beta_\pi^{\varphi,\psi}(a_1,a_2,\ldots,a_n) \\
+          =\sum_{\rho\ll \pi}
 	\prod_{
 		%      \substack{
 			%         V\in\rho   \\
@@ -1377,7 +1392,8 @@ appear naturally in the generalization of \eqref{eq:betaphi=sumNCirrpi}.
 			%        }
 		W\in\IB(\rho)
 	}
-	r_{W}^{\psi}\bigl(a_1,a_2,\ldots,a_n\bigr).\]
+	r_{W}^{\psi}\bigl(a_1,a_2,\ldots,a_n\bigr).          
+        \end{multline*}
 \end{proposition}
 \begin{proof}
 	We know that
@@ -1490,7 +1506,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
 
 \begin{remark}
   \label{rmk:VNRPDiagrammatic}
-  \begin{enumerate}[label=(\roman*)]
+  \begin{enumerate}[label=(\roman*),leftmargin=*]
    \item []
    \item 
   The special case $\varphi=\psi$ reproduces
@@ -1507,7 +1523,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     &=
       \sum
       % \begin{tikzpicture}[baseline=(current bounding box.center)]
-      \begin{tikzpicture}[anchor=base,baseline]
+      \begin{tikzpicture}[anchor=base,baseline,x=0.9cm,y=0.9cm]
         \node at (-1,0.8) {$\beta^{\psi}$};
         \draw (-1,-0.4)--(-1,0.75)--(7,0.75)--(7,-0.4);
         \draw (1,-0.4)--(1,0.75);
@@ -1536,7 +1552,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     &=
       \sum
       % \begin{tikzpicture}[baseline=(current bounding box.center)]
-      \begin{tikzpicture}[anchor=base,baseline]
+      \begin{tikzpicture}[anchor=base,baseline,x=0.9cm,y=0.9cm]
         \node at (-1,0.8) {$\beta^{\varphi}$};
         \draw (-1,-0.4)--(-1,0.75)--(7,0.75)--(7,-0.4);
         \draw (1,-0.4)--(1,0.75);
@@ -1571,8 +1587,9 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
   We start with an application of
   Proposition~\ref{prop:35},
   which asserts that for every interval partition $\pi$ we have $\beta^{\varphi,\psi}_\pi=\beta^{\varphi}_\pi$
-  \begin{align*}
+  \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2, \ldots , a_n)
+    \\
     =\sum_{\rho\in \NCirr(n)}
     \prod_{
       % \substack{ V\in\rho  \\
@@ -1589,13 +1606,14 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     W\in\IB(\rho)            
     }
     r_{W}^{\psi}(a_1,a_2,\ldots,a_n).
-  \end{align*}
+  \end{multline*}
   Observe that from $c$-freeness, we immediately see that if $\rho$ does not
   respect the colouring then the right-hand side vanishes. Recall that by
   $\NCirr(n;c)$ we denote the set of irreducible noncrossing partitions  coloured with respect to
   $c$. Then we have: 
-  \begin{align*}
+  \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2,\ldots, a_n)
+    \\
     =\sum_{\substack{\rho\in \NCirr(n;c)}}
     \prod_{V\in \OB(\rho)}
     r_{V}^{\varphi,\psi}(a_1,a_2,\ldots,a_n)
@@ -1607,7 +1625,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     W\in\IB(\rho)                      
     }
     r_{W}^{\psi}(a_1,a_2,\ldots,a_n).
-  \end{align*}
+  \end{multline*}
   Now we use Theorem~\ref{thm:vnrp}
   and observe that we can reorganize the sum
   above according to the maximal elements with respect to the
@@ -1617,9 +1635,10 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
   among   coloured partitions,
   and these maximal elements are exactly those with VNRP
   property: 
-  \begin{align*}
+  \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2, \ldots , a_n)
-    &= \sum_{
+    \\
+    = \sum_{
 %        \pi \in \VNRPirr(n;c) 
         \substack{
           \pi \in \NCirr(n;c) \\
@@ -1643,7 +1662,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     V\in\IB(\rho)            
     }
     r_{V}^{\psi}(a_1,a_2,\ldots,a_n)
-  \end{align*}
+  \end{multline*}
   where for each $\rho$ we denote by $V_o$ its unique outer block.
   We conclude by invoking again Proposition~\ref{prop:35} and we obtain 
   
@@ -2999,7 +3018,7 @@ of products of marginal moments.
 %
 % \input{variantEY}
   
-  We will work in the formal setting of noncommutative polynomials
+  We will work in the setting of noncommutative polynomials
   $\IC\langle X,Y\rangle$   with two states $\varphi$ and $\psi$
   such that $X$ and $Y$ are $c$-free
   as described in Subsection~\ref{ssec:nc_polynomials}.
@@ -3012,7 +3031,8 @@ of products of marginal moments.
   \begin{proposition}[\cite{LehnerSzpojan}]
     \label{prop:freecondexpX}
     %% Assume that $\psi$ is a free state on $\IC\langle X,Y\rangle$.
-    Assume that the variables $X$ and $Y$ are free with respect to the state $\psi$.
+    Assume that the variables $X$ and $Y$ are free with respect to the state
+    $\psi:\IC \langle X,Y \rangle\to \IC$.
     Given a word  in block-factorization $W=X_0Y_1X_1Y_2\dotsm X_{n-1}Y_nX_n$
     (with $X_0$ and $X_n$ possible being empty),
     we define the linear map $\E^\psi_X:\IC \langle X,Y \rangle\to \IC \langle X \rangle$
@@ -3024,8 +3044,14 @@ of products of marginal moments.
         \\
   =
     \sum_{p=0}^{n-1}\sum_{0=i_0 < i_1<i_2<\dots< i_{p+1}= n}
-    X_{0}X_{i_1}\dotsm X_{i_{p}}X_n\prod_{j=0}^p \beta^\psi_{2(i_{j+1}-i_j)-1}(Y_{i_j+1},X_{i_j+1},\ldots, Y_{i_{j+1}}).        
-      \end{multline}      
+    X_{0}X_{i_1}\dotsm X_{i_{p}}X_n
+    \prod_{j=0}^p
+    \beta^\psi%_{2(i_{j+1}-i_j)-1}
+    _{k_j}
+    (Y_{i_j+1},X_{i_j+1},
+    \ldots, Y_{i_{j+1}}).        
+  \end{multline}
+  where $k_j=2(i_{j+1}-i_j)-1$.
 %    where $Y_1,\ldots,Y_n$ are non-constant words in $Y$,
 %    $X_0$ and $X_n$ are possibly constant
 %    and $X_1,X_2,\ldots,X_{n-1}$ are non-constant words in $X$
@@ -3042,7 +3068,7 @@ Remark~\ref{rmk:VNRPDiagrammatic}:
   \\=
   \sum
   % \begin{tikzpicture}[baseline=(current bounding box.center)]
-  \begin{tikzpicture}[anchor=base,baseline]
+  \begin{tikzpicture}[anchor=base,baseline,x=0.95cm,y=0.95cm]
     % \node at (-1,0.8) {$\times$};
     \draw (-1.5,-0.4)--(-1.5,0.75)--(10.5,0.75)--(10.5,-0.4);
     \draw (1.5,-0.4)--(1.5,0.75);
@@ -3071,9 +3097,13 @@ words starting and ending in $Y$, i.e., when $X_0=X_n=1$ in formula
 \eqref{eq:Epsi:full} above:
 \begin{equation}
   \label{eq:Epsi:recurrence}
-  E^\psi_{X}[Y_0X_1Y_1\dotsm X_nY_n] =
+  \begin{multlined}
+  E^\psi_{X}[Y_0X_1Y_1\dotsm X_nY_n]
+  \\
+  =
   \sum_{k=0}^n\beta^\psi_{2k+1}(Y_0,X_1,Y_1,\dots, X_k,Y_k) \,  E^\psi_{X}[X_{k+1}Y_{k+1}\dotsm X_nY_n]
   ,
+  \end{multlined}
 \end{equation}
 
 which follows a pattern similar to \eqref{fig:boolRecPsi}
@@ -3221,13 +3251,17 @@ analogue of the recurrence \eqref{eq:condexprec} for its definition.
     \begin{equation}
       \label{eq:rEphiX[W]:LX}
       \rE^\varphi_X[W]
-      = \bbetas{\varphi}{Y}(W)
-      +   (\bubbetas{\varphi}{Y}\otimes\rE^\varphi_X)[\rdelta_XW] 
+      =
+      \begin{multlined}[t]
+\bbetas{\varphi}{Y}(W)
++   (\bubbetas{\varphi}{Y}\otimes\rE^\varphi_X)[\rdelta_XW]
+\\
       +   
       \bigl(
       \bubbetas{\varphi}{X}\otimes(\rE^\varphi_X-\IE^\psi_X)
       \bigr)[\rdelta_YW]
       + X\IE^\psi_X[L_X(W)],
+      \end{multlined}
     \end{equation}
     where $\bubbetas{\varphi}{}=\bbetas{\varphi}{}-\epsilon_0$ and $L_X$ is the left annihilation operator, i.e., 
     \[
@@ -3332,9 +3366,12 @@ and is the key to the proof of the preceding theorem.
   that is, if $X_0,X_1,\ldots,X_n$ are non-constant monomials in $X$ and $Y_0,Y_1,\ldots,Y_n$ are non-constant monomials in $Y$, then
   \begin{equation}
     \label{eq:phi(EpsiX(X0Y1X1))}
-    \varphi(\E_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])
+    \begin{multlined}
+      \varphi(\E_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])
+      \\
     = \sum_{k=0}^{n} \beta^\varphi_{2k+1}(X_0,Y_1,X_1,\ldots, X_k)\,
     \varphi(\E_X^\psi[Y_{k+1}X_{k+1}\dotsm Y_nX_n]).
+    \end{multlined}
   \end{equation}
   If $X_n=1$, i.e., 
   if $W=X_0Y_1X_1\cdots X_{n-1}Y_n$, then the identity holds as well, but
@@ -3351,11 +3388,16 @@ and is the key to the proof of the preceding theorem.
       \varphi( X_{0}X_{i_1}\dotsm X_{i_{p-1}}X_n)\,
       \beta^\psi(W_1)\beta^\psi(W_2)\dotsm\beta^\psi(W_p)
       \\
-      &= \sum_{p=0}^{n}    \sum_{0 < i_1<i_2<\dots< i_p= n}
+      &= \sum_{p=0}^{n}
+      \begin{multlined}[t]
+      \sum_{0 < i_1<i_2<\dots< i_p= n}
       \sum_{k=0}^p \beta^\varphi_{k+1}(X_0,X_{i_1},\dots,X_{i_k})\,
       \varphi( 
       X_{i_{k+1}}\dotsm X_{i_{p-1}}X_n)\,
+      \\
+      \times
       \beta^\psi(W_1)\beta^\psi(W_2)\dotsm\beta^\psi(W_p)
+      \end{multlined}
       \\
       &=
       \begin{multlined}[t]
@@ -3376,7 +3418,8 @@ and is the key to the proof of the preceding theorem.
     \end{aligned}
   \end{multline*}
   where
-  for $j\geq1$ the factors are
+  % for $j\geq1$
+  the factors are
   $W_j=Y_{i_{j-1}+1}X_{i_{j-1}+1}\dotsm Y_{i_j}$,
   $W'_0=Y_{s+1}X_{s+1}\dotsm Y_{i'_1}$ and
   $W'_j=Y_{i'_{j}+1}X_{i'_{j}+1}\dotsm Y_{i'_{j+1}}$.
@@ -3388,8 +3431,9 @@ and is the key to the proof of the preceding theorem.
 				
 				
 \begin{proof}[Pictorial proof]
-  \begin{align*}
-    \varphi(E_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])
+  \begin{multline*}
+    \varphi(E_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])\\
+    \begin{aligned}[t]
     &=  \sum
     % \begin{tikzpicture}[baseline=(current bounding box.center)]
       \begin{tikzpicture}[anchor=base,baseline]
@@ -3471,7 +3515,8 @@ and is the key to the proof of the preceding theorem.
       % \node at (3.25,-0.7){$X_{s}$};
       % \end{tikzpicture}
       % \varphi(E_X^\psi[Y_{s+1}X_{s+1}\dotsm X_n])
-  \end{align*}
+    \end{aligned}
+  \end{multline*}
   and we recognize both VNRP   \eqref{eq:VNRPphi:pic} and   the expansion of the
   conditional expectation  \eqref{eq:Epsi:full:pic} with $X_0=1$.
 \end{proof}
@@ -3506,8 +3551,10 @@ and is the key to the proof of the preceding theorem.
   is strictly smaller than  in the original  word $W$.
   Thus   the induction hypothesis applies and immediately reproduces the Boolean
   recurrence \eqref{eq:booleanrecYXY}:
-  \begin{align*}
-    \varphi(\rE_X^\varphi[Y_1X_1Y_2\dotsm Y_nX_n])
+    \begin{multline*}
+      \varphi(\rE_X^\varphi[Y_1X_1Y_2\dotsm Y_nX_n])
+      \\
+      \begin{aligned}
     &=
       \varphi\bigl(\sum_{k=1}^n
       \beta^{\varphi}_{2k-1}(Y_1,X_1,Y_2,\dots, Y_k)
@@ -3515,9 +3562,10 @@ and is the key to the proof of the preceding theorem.
     &=\sum_{k=1}^n
       \beta^{\varphi}_{2k-1}(Y_1,X_1,Y_2,\dots, Y_k)\,
       \varphi(X_{k}Y_{k+1}\dotsm Y_nX_n) \\
-    &=\varphi(Y_1X_1Y_2\dotsm Y_nX_n)
+    &=\varphi(Y_1X_1Y_2\dotsm Y_nX_n)        
+      \end{aligned}
       .
-  \end{align*}
+    \end{multline*}
 %  where in the final line we used the fact that
 %  according to property (\VNEC) from Remark and Definition~\ref{remdef:fNEC}
 %  every other cumulant vanishes 
@@ -3539,14 +3587,15 @@ and is the key to the proof of the preceding theorem.
       \eqref{eq:rEphi[X_0Y1X1]:rec}:
   \begin{multline*}
     \varphi
-    (\rE_{X}[X_0Y_1X_1Y_2\dotsm Y_nX_n])\\
-    =
+    (\rE_{X}[X_0Y_1X_1Y_2\dotsm Y_nX_n])
+    %\\
+    = \varphi(\IE_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])
 %      \begin{multlined}[t]
+     \\
+    + 
     \sum_{k=0}^{n-1}
     \beta^{\varphi}_{2k+1}(X_0,Y_1,X_1,Y_2,\dots, X_k)\,
     \varphi(\rE_X^\varphi [Y_{k+1}X_{k+1}\dotsm Y_nX_n])
-    % \\
-    + \varphi(\IE_X^\psi[X_0Y_1X_1\dotsm Y_nX_n])
     \\
     - \sum_{k=0}^{n-1} \beta^\varphi_{2k+1}(X_0,Y_1,X_1,\ldots,X_k)\,
     \varphi(\E_X^\psi[Y_{k+1}X_{k+1}\dotsm Y_nX_n]).
@@ -3572,21 +3621,25 @@ and is the key to the proof of the preceding theorem.
   at the Boolean recurrence
   \eqref{eq:booleanrecYXY} (with $X$ and $Y$ exchanged) and conclude
 %    }
-  \begin{align*}
+  \begin{multline*}
       \varphi
-    (\rE^\varphi_{X}[X_0Y_1X_1Y_2\dotsm Y_nX_n])
-    &=
-    \begin{multlined}[t]
+      (\rE^\varphi_{X}[X_0Y_1X_1Y_2\dotsm Y_nX_n])
+      \\
+    \begin{aligned}[t]
+      &=
+      \begin{multlined}[t]
+         \beta^{\varphi}_{2n+1}(X_0,Y_1,X_1,Y_2,\dots, Y_n,X_n)
+      \\
+      +
       \sum_{k=0}^{n-1}
       \beta^{\varphi}_{2k+1}(X_0,Y_1,X_1,Y_2,\dots, X_k)
       \,
       \varphi( Y_{k+1}X_{k+1}\dotsm Y_nX_n)
-      \\
-      + \beta^{\varphi}_{2n+1}(X_0,Y_1,X_1,Y_2,\dots, Y_n,X_n)
     \end{multlined}
     \\ 
     &=\varphi(X_0Y_1X_1Y_2\dotsm Y_nX_n). 
-  \end{align*}
+    \end{aligned}
+  \end{multline*}
   
   
 						
@@ -3742,26 +3795,30 @@ E_X^\psi[WX] +
     % + (\bubbetas{\varphi}{X}\otimes \rE^\varphi_X) \rDelta_Y[w]
     % + \IE^\psi_X[w] 
     % - (\bbetas{\varphi}{X}\otimes \IE^\psi_X)\rDelta_Y[w]
-    % \\
       &=
         \begin{multlined}[t]
           \bubbetas{\varphi}{Y}(W)
         +   (\bubbetas{\varphi}{Y}\otimes\rE^\varphi_X)[\rdelta_XW] 
+        \\
         +   
         \bigl(
         \bubbetas{\varphi}{X}\otimes(\rE^\varphi_X-\IE^\psi_X)
         \bigr)[\rdelta_YW]
-        \\
         + \IE^\psi_X[W]
         - \epsilon_0\otimes \IE^\psi_X[\rdelta_YW]
         \end{multlined}
     \\
-      &= \bbetas{\varphi}{Y}(W)+   (\bubbetas{\varphi}{Y}\otimes\rE^\varphi_X)[\rdelta_XW] 
+    &=
+    \begin{multlined}[t]
+    \bbetas{\varphi}{Y}(W)+
+    (\bubbetas{\varphi}{Y}\otimes\rE^\varphi_X)[\rdelta_XW]
+    \\
         +   
         \bigl(
         \bubbetas{\varphi}{X}\otimes(\rE^\varphi_X-\IE^\psi_X)
         \bigr)[\rdelta_YW]
         + X\IE^\psi_X[L_XW].
+    \end{multlined}
   \end{align*}
 \end{proof}
 
@@ -3834,31 +3891,39 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
   M_N(\mathbb{C}[z])$
   and $u,v\in \mathbb{C}^N$.
   Then
-  \begin{align}
+  \begin{equation}
+      \label{eq:AX+BY:rEphiX[Psi]=AFX} 
     \rE_X^\varphi[\bPsi]
-    &=
+    =
+    \begin{multlined}[t]
       \bigl(
       I-zAF_X^\varphi(z)-zBF_Y^\varphi(z)
       \bigr)^{-1}
+      \\
+      \times
       \bigl(
       I  -
       zAF_X^\varphi(z)-zBF_Y(z)
       \bigr)
       (I-zAX-zBF_Y(z))^{-1}.
-      \label{eq:AX+BY:rEphiX[Psi]=AFX} 
-  \end{align}
+    \end{multlined}
+  \end{equation}
 \end{theorem}
 
 \begin{proof}
   We start by proving an auxiliary formula:
-  \begin{align}
+  \begin{equation}
+      \label{eq:AX+BY:rEphiX[Psi]=bbeta*res}
     \rE_X^\varphi[\bPsi]
-    &=
+    =
+    \begin{multlined}[t]
       \bbetas{\varphi}{Y}(\bPsi)
       \bigl(
       I - \bubbetas{\varphi}{X}(\bPsi)
       \bubbetas{\varphi}{Y}(\bPsi)
       \bigr)^{-1}
+      \\
+      \times
       \bigl(
       I
       -
@@ -3867,9 +3932,9 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
       \bigr)
       \bigl(
       I-zAX\bbetas{\psi}{Y}(\bPsi)
-      \bigr)^{-1}.
-      \label{eq:AX+BY:rEphiX[Psi]=bbeta*res}
-  \end{align}
+      \bigr)^{-1}.      
+    \end{multlined}
+  \end{equation}
   First it follows from 
   \eqref{eq:DA-1}
   that
@@ -3890,12 +3955,17 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
   More precisely, the recurrence  in Equation \eqref{eq:rEphiX[W]:LX} yields
   \begin{equation}
     \label{eq:AX+BY:rEphiX[Psi]:rec}
-    \rE^\varphi_X[\bPsi] = \bbetas{\varphi}{Y}(\bPsi)
+    \rE^\varphi_X[\bPsi] =
+        \begin{multlined}[t]
+          \bbetas{\varphi}{Y}(\bPsi)
     + z  \bubbetas{\varphi}{Y}(\bPsi)A\rE^\varphi_X[X\bPsi]
+    \\
     + z \bubbetas{\varphi}{X}(\bPsi)B
     \bigl(
     \rE^\varphi_X[Y\bPsi] - E^\psi_X[Y\bPsi]
-    \bigr) + zAX E^\psi_X[\bPsi]
+    \bigr)
+     + zAX E^\psi_X[\bPsi]      
+    \end{multlined}
   \end{equation}
   Now apply recurrence \eqref{eq:rEphiX[YW]:rec} to obtain
   \begin{align*}
@@ -3958,10 +4028,12 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
   Plugging everything into
   \eqref{eq:AX+BY:rEphiX[Psi]:rec}
   we obtain
-  \begin{multline}
+  \begin{equation}
     \label{eq:rEvarphi_XPlugging}
     \rE^\varphi_X[\bPsi]
-    = \bbetas{\varphi}{Y}(\bPsi)
+    =
+    \begin{multlined}[t]
+    \bbetas{\varphi}{Y}(\bPsi)
     +   \bubbetas{\varphi}{Y}(\bPsi)
     \bigl(
     \bbetas{\varphi}{Y}(\bPsi)^{-1}    \rE^\varphi_X[\bPsi] - I
@@ -3976,20 +4048,25 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
     -
     zBE^\psi_X[Y\bPsi]
     \bigr)
-    + zAX E^\psi_X[\bPsi]    
-  \end{multline}
+    \\
+    + zAX E^\psi_X[\bPsi]          
+    \end{multlined}
+  \end{equation}
   Now we focus on $zBE_X^\psi[Y\bPsi]$.  Applying $\E_X^\psi$ to the resolvent identity~\eqref{eq:resolventIdentity}, we obtain
   $$
   zBE^\psi_X[Y\bPsi] = E^\psi_X[\bPsi] - zAXE^\psi_X[\bPsi] - I,
   $$
   so that we can substitute it into \eqref{eq:rEvarphi_XPlugging} as
-  \begin{multline*}
+  \begin{equation*}
     \rE^\varphi_X[\bPsi]
-    = \bbetas{\varphi}{Y}(\bPsi)
+    =
+    \begin{multlined}[t]
+    \bbetas{\varphi}{Y}(\bPsi)
     +   \bubbetas{\varphi}{Y}(\bPsi)
     \bigl(
     \bbetas{\varphi}{Y}(\bPsi)^{-1}    \rE^\varphi_X[\bPsi] - I
     \bigr)
+    \\
     +  \bubbetas{\varphi}{X}(\bPsi)
     \bigl(
     I-\bbetas{\varphi}{Y}(\bPsi)^{-1} 
@@ -4001,8 +4078,9 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
     \bigl(
     (I-zAX)E^\psi_X[\bPsi]-I
     \bigr)
-    + zAX E^\psi_X[\bPsi] .
-  \end{multline*}
+    + zAX E^\psi_X[\bPsi] .      
+    \end{multlined}
+  \end{equation*}
   Next, we can rearrange the previous equation as follows:
   \begin{multline}
     \label{eq:rEphiX[Psi]:equation}
@@ -4187,6 +4265,8 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
       \bbetas{\varphi}{X}(\bPsi)
       \bbetas{\psi}{Y}(\bPsi)
       \bigr)
+      \\
+      \times
       \bbetas{\psi}{Y}(\bPsi)^{-1}
       \bigl(
       \bbetas{\psi}{Y}(\bPsi)^{-1}
@@ -4260,12 +4340,17 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
   By using \eqref{eq:EpsiX[Psi]=bbetapsi2}, we can write \eqref{eq:AX+BY:rEphiX[Psi]=bbeta*res}
   as
   \begin{equation*}
+%      \label{eq:AX+BY:rEphX[Psi]=prefactorEpsiX[Psi]}.    
     \rE_X^\varphi[\bPsi]
-    = \bbetas{\varphi}{Y}(\bPsi)
+    =
+    \begin{multlined}[t]
+    \bbetas{\varphi}{Y}(\bPsi)
       \bigl(
       I - \bubbetas{\varphi}{X}(\bPsi)
       \bubbetas{\varphi}{Y}(\bPsi)
       \bigr)^{-1}
+      \\
+      \times
       \bigl(
       I
       -
@@ -4273,8 +4358,8 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
       \bubbetas{\psi}{Y}(\bPsi)
       \bigr)
       \bbetas{\psi}{Y}(\bPsi)^{-1}
-      E^\psi_X[\bPsi]
-%      \label{eq:AX+BY:rEphX[Psi]=prefactorEpsiX[Psi]}.    
+      E^\psi_X[\bPsi]      
+    \end{multlined}
   \end{equation*}
 \end{remark}
 
