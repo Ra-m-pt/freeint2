@@ -452,7 +452,8 @@ ORCID: 0000-0003-0926-1285
   of the moment  generating functions and thus  the   distributions
   of arbitrary self-adjoint polynomials in $c$-free random variables.  
    
-  As an application of a recent observation, our approach can be used to determine conditional expectations
+  As an application, our approach, combined with a recent observation,
+  can be used to determine conditional expectations
   of the form $\E[a|P(a,b)]$, where $P$ is a self-adjoint polynomial
   in free (in the sense of Voiculescu) random variables $a,b$.
   We illustrate this with an example where $P(a,b)=i[a,b]$.  
@@ -477,7 +478,7 @@ ORCID: 0000-0003-0926-1285
 %\setcounter{tocdepth}{2}
 \begin{flushright}
 	\itshape
-	Dedicated to professor Marek Bo\.zejko\\ on the occasion of his 80th birthday.
+	Dedicated to professor Marek Bo\-\.zej\-ko\\ on the occasion of his 80th birthday.
 \end{flushright}
 \tableofcontents{}
 
@@ -487,11 +488,12 @@ ORCID: 0000-0003-0926-1285
 \section{Introduction}
 
 The notion of \(c\)-freeness (or conditional freeness) was introduced by
-Bo\.{z}ejko, Leinert, and Speicher in
+Bo\-\.{z}ej\-ko, Leinert, and Speicher in
 \cite{BozejkoSpeicher:psi:1991,BozejkoLeinertSpeicher:1996:convolution}.
 It is a noncommutative notion of independence in the framework
-of a two-state noncommutative probability space \((\alg{M}, \varphi, \psi)\).
+of two-state noncommutative probability spaces.
 This concept generalizes freeness in the following sense:
+Given a two-state noncommutative probability space  \((\alg{M}, \varphi, \psi)\),
 random variables \(a,b \in \alg{M}\) are
 \(c\)-free with respect to the pair \((\varphi,\psi)\), if they are free in the sense of
 Voiculescu with respect to the second state \(\psi\) and satisfy
@@ -500,7 +502,7 @@ For precise definitions of both types of independence see Section~\ref{sec:2} be
 
 The distribution of a self-adjoint element \(a\) in a two-state probability
 space is described by a pair of measures \(\mu_a^{\varphi}\) and
-\(\mu_a^{\psi}\), corresponding to the distributions with respect to
+\(\mu_a^{\psi}\), corresponding to its distributions with respect to
 \(\varphi\) and \(\psi\), respectively. In this paper, we present a method for
 determining the distribution of polynomials in \(c\)-free variables.
 More precisely,
@@ -539,7 +541,7 @@ describe below.
 Let  $(\alg{M},\psi)$ be a tracial $W^*$-probability space, i.e.,
 $\alg{M}$ is a von Neumann algebra with a faithful, normal trace
 $\psi$.
-Assume further that two random variables $a,b$ are free with respect to
+Pick two random variables $a,b\in\alg{M}$ which are free with respect to
 $\psi$. We interpret the random variable $a$ as a ``signal'' of interest and
 $b$ as a ``noise'', and we view $P(a,b)$ as a noisy version of $a$, where
 $P\in\IC\langle X,Y \rangle$. We are interested in  the conditional expectation
@@ -602,7 +604,7 @@ Expanding the above power series at $s=0$ we obtain
 	\E[a^2|c]&=\frac{c^2+2}{4},\\
 	\E[a^4|c]&=\frac{c^4+6c^2+12}{16}.
 \end{align*}
-The same formulas hold more generally for the anticommutator and in fact 
+In fact the same formulas hold more generally for the anticommutator and in fact 
 any element of the form $c=\theta ab+\bar{\theta}ba$, with $\theta\in\IC$
 arbitrary such that $\abs{\theta}=1$.
 %\franz{end variant}
@@ -707,7 +709,7 @@ This is even more true for non-commuting ones. In the present paper we will deal
     elements $a,c\in V$ and $b,d\in W$ such that $a<b<c<d$. The collection of
     noncrossing partitions of $[n]$ is denoted $\NC(n)$.  
    \item An \emph{interval partition} of $[n]$ is a noncrossing partition
-    $\pi\in \NC(n)$ such that every block is an  interval of $[n]$. The
+    $\pi\in \NC(n)$ such that every block is a set of consecutive elements of $[n]$. The
     collection of interval partitions of $[n]$ is denoted by $\IntPart(n)$. 
    \item Let $\pi\in \NC(n)$ and $V,W\in \pi$ be two different blocks.
     We say  that a block
@@ -1366,6 +1368,7 @@ appear naturally in the generalization of \eqref{eq:betaphi=sumNCirrpi}.
 	for every $a_1,a_2,\ldots,a_n\in \alg{M}$.
 \end{definition}
 \begin{remark}
+\label{rem:betaphipsi=betaphi}
 	Observe that for an interval partition $\pi\in \IntPart(n)$ we have 
 	\[\beta^{\varphi,\psi}_\pi(a_1,a_2,\ldots,a_n)=\beta^{\varphi}_\pi(a_1,a_2,\ldots,a_n).\]
 \end{remark}
@@ -1374,7 +1377,8 @@ appear naturally in the generalization of \eqref{eq:betaphi=sumNCirrpi}.
 \begin{proposition} \label{prop:35}
 	Let $(\alg{M},\varphi,\psi)$ be a two-state noncommutative probability space,
 	fix $n \in \mathbb{N}$ and $\pi \in \NC(n)$. Then for every
-	$a_1,\ldots,a_n\in\alg{M}$ the nested two-state Boolean cumulants are given by
+        sequence of elements
+	$a_1,a_2,\ldots,a_n\in\alg{M}$ the nested two-state Boolean cumulants are given by
         \begin{multline*}
           \beta_\pi^{\varphi,\psi}(a_1,a_2,\ldots,a_n) \\
           =\sum_{\rho\ll \pi}
@@ -1577,7 +1581,7 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
 		
 		
 \begin{proof}[Proof of Theorem~\ref{thm:VNTPCfree}]
-  The implication $(i)\implies (ii)$.
+  The implication $(i)\implies (ii)$
  is essentially another application of Lemma~\ref{lem:closure}
   where   this time the poset is $(\NC(m;c), \ll)$
   and the closure   $c(\pi)$ of an element $\pi$ is the unique VNRP
@@ -1586,7 +1590,8 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
   
   We start with an application of
   Proposition~\ref{prop:35},
-  which asserts that for every interval partition $\pi$ we have $\beta^{\varphi,\psi}_\pi=\beta^{\varphi}_\pi$
+  which together with Remark~\ref{rem:betaphipsi=betaphi} asserts 
+that for every interval partition $\pi$ we have % $\beta^{\varphi,\psi}_\pi=\beta^{\varphi}_\pi$
   \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2, \ldots , a_n)
     \\
@@ -1607,10 +1612,10 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     }
     r_{W}^{\psi}(a_1,a_2,\ldots,a_n).
   \end{multline*}
-  Observe that from $c$-freeness, we immediately see that if $\rho$ does not
-  respect the colouring then the right-hand side vanishes. Recall that by
-  $\NCirr(n;c)$ we denote the set of irreducible noncrossing partitions  coloured with respect to
-  $c$. Then we have: 
+  Observe that because of vanishing of mixed
+  free and  $c$-free cumulants,
+  only partitions   respecting the colouring $c$ yield nonzero
+  contribution to the sum and thus
   \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2,\ldots, a_n)
     \\
@@ -1627,14 +1632,13 @@ The above proposition is crucial in the proof of the characterization of $c$-fre
     r_{W}^{\psi}(a_1,a_2,\ldots,a_n).
   \end{multline*}
   Now we use Theorem~\ref{thm:vnrp}
-  and observe that we can reorganize the sum
-  above according to the maximal elements with respect to the
+  which asserts that  $\NCirr(n;c)$
+  can be partitioned into disjoint subposets
+  according to the maximal elements with respect to the
   irreducible refinement order
   $\ll$
   from Definition~\ref{def:irrreford}
-  among   coloured partitions,
-  and these maximal elements are exactly those with VNRP
-  property: 
+  and these maximal elements are exactly those with property VNRP: 
   \begin{multline*}
     \beta_n^{\varphi} (a_1,a_2, \ldots , a_n)
     \\
@@ -1683,7 +1687,7 @@ The proof of the converse implication $(ii)\implies (i)$ follows standard argume
 
 		
 \begin{remark}
-  The above gives another proof of (\VNEC) property from Remark and
+  The above gives another proof of property (\VNEC)  from Remark and
   Definition~\ref{remdef:fNEC}, because in the above characterization if the first and last
   element are $c$-free, the sum runs over the empty set. 
 \end{remark}
@@ -1811,7 +1815,7 @@ words coming from different subalgebras.
 
 
 We can now define two kinds of linear functionals related to Boolean cumulants,
-one which operates on blocks, and another which operates in letters. 
+one  operating on blocks, and another operating on letters. 
 \begin{definition}
 %  \label{def:blockcumulant}
   The \emph{block Boolean cumulant functional}
@@ -1882,7 +1886,7 @@ For example we have $\beta^{\delta,\varphi}_X(X^3Y^2X)=\beta_6^{\varphi}(X,X,X,Y
   X,Y\rangle$, in particular we will
   consider these functionals $\beta^{b,\varphi}$ and $\beta^{\delta,\varphi}$
   for both states of a two-state noncommutative probability space.
-  Note that if the joint distribution of $X$ and $Y$ satisfies Property (\VNEC)
+  Note that if the joint distribution of $X$ and $Y$ satisfies property (\VNEC)
   with respect to a state $\varphi$ then
   \begin{equation}
     \label{eq:beta=betaX+betaY}
@@ -2041,7 +2045,7 @@ and similarly for $\psi$.
     %on     $\mathbb{C}\langle X,Y\rangle$
 %%    If in addition $(\varphi,\psi)$ is a $c$-free pair    of states
 %%    on     $\mathbb{C}\langle X,Y\rangle$
-    then analogue of the product formula       \eqref{eq:betapsi:prod_as_entries}
+    then the analogue of the product formula       \eqref{eq:betapsi:prod_as_entries}
     with respect to $\varphi$ holds as well:
     \begin{equation}
       \label{eq:betaphi:prod_as_entries}
@@ -2074,7 +2078,7 @@ and similarly for $\psi$.
 \begin{proof}
   The statement concerning free variables follows from \cite[Theorem
   5.5]{LehnerSzpojankowski:2023:freeint1}. The proof for $c$-free variables
-  follows the same arguments, using the fact that the VNRP also holds
+  follows the same arguments, using the fact that property VNRP also holds
   for the $c$-free case as proved in Theorem~\ref{thm:VNTPCfree}. In
   particular, recurrence \eqref{eq:betaphi:prod_as_entries} is a simple consequence
   of the Leonov-Shiryaev formula \eqref{eq:BoolProd}
@@ -2165,7 +2169,7 @@ $$
 \end{comment}
 
 
-When it is clear from the context that we are working in a matrix-valued
+When it is clear from context that we are working in a matrix-valued
 probability space, we will omit the superscript and write
 $\varphi,\psi,\bbeta{X}$ and $\fbeta{X}$ for the matrix-valued functionals and
 $I$ for the identity matrix $I_N\in M_N(\mathbb{C})$. 
@@ -2203,7 +2207,8 @@ $I$ for the identity matrix $I_N\in M_N(\mathbb{C})$.
   we denote $1\odot A=[1\otimes a_{ij}]_{ij}$
   and 
   $A\odot 1=[ a_{ij} \otimes 1]_{ij}$.
- \item    A simple argument using Leibniz' rule shows that for invertible matrices
+ \item
+    A simple argument using the Leibniz rule shows that for invertible matrices
   \begin{equation}
     \label{eq:DA-1}
     D^{(N)}(A^{-1}) = -(A^{-1}\odot 1) D^{(N)}(A) (1\odot A^{-1})
@@ -2215,7 +2220,8 @@ $I$ for the identity matrix $I_N\in M_N(\mathbb{C})$.
     (A\odot B)_{ij}=\sum_{k=1}^N a_{ik} \otimes b_{kj}.
   \]
  \item 
-  The entry-wise application of linear functionals then turns $\odot$ into a simple
+  The entry-wise application of linear functionals then turns
+  this operation into the usual
   multiplication of scalar   matrices:
   $$
   (f\otimes g)^{(N)} (A\odot B) = f^{(N)}(A)\cdot g^{(N)}(B)
@@ -2298,14 +2304,14 @@ $I$ for the identity matrix $I_N\in M_N(\mathbb{C})$.
 
 % \phantom{x}
 % \franz{notes p.750}
-Assume that we have a polynomial $P\in \mathbb{C}\langle X,Y\rangle$ of degree 
+Pick a polynomial $P\in \mathbb{C}\langle X,Y\rangle$ of degree 
 $m$ together with the regular linearization of its resolvent
 $$
 (1-z^mP)^{-1} = u^t(I_N-zL)^{-1}v
 $$
 constructed in \cite[Appendix]{LehnerSzpojankowski:2023:freeint1}
 with vectors $u,v\in \mathbb{C}^N$ and the matrix pencil $L=A X+BY$.
-The coefficient matrices $A(z)$ and $B(z)$ may depend on $z$, but in order to keep
+The coefficient matrices $A$ and $B$ may depend on $z$, but in order to keep
 the formulas readable we will usually not indicate this in writing.
 The resolvent $(1-z^mP)^{-1}=\sum_{n=0}^{\infty} (z^mP)^n$ is considered here
 as
@@ -2315,9 +2321,9 @@ Then
     P)^{-1}\right)=u^t\varphi^{(N)}\left((I_N-zL)^{-1}\right)v
 \]
 and since 
-the moment generating function uniquely determines the distribution of $P$, the
-problem of computing the distribution of a polynomial $P$ boils down to
-matrix-valued additive convolution.
+the moment generating function uniquely determines the distribution of $P$,
+ the problem of computing the latter boils down to
+matrix-valued additive free convolution.
 This is done via the matrix valued Boolean cumulant generating functions which
 satisfy the fixed point equation featuring in the following Proposition.
 
@@ -2530,13 +2536,22 @@ $\E_{i[a,b]}$.
 
 
 \subsection{Review of free denoising}
-Consider a tracial $W^*$-probability space $(\mathcal{M},\psi)$. Fix two free
-self-adjoint elements $a,b\in \mathcal{M}$. We view $a$ as a signal and $b$ as
-a noise. For a self-adjoint polynomial $P\in\mathbb{C}\,\langle X,Y\rangle$ we
-consider the element $P(a,b)$, which represents a noisy element. Our goal is to
-recover the signal $a$ from the noisy element $P(a,b)$, and we observe that
-$\E[a|P(a,b)]$ solves this problem in the sense of $L^2$ distance, i.e.,
-$\lVert a-\E[a|P(a,b)]\rVert_2\leq \lVert a-g(P(a,b))\rVert_2$ among all bounded
+Consider a tracial $W^*$-probability space $(\mathcal{M},\psi)$ and fix two free
+self-adjoint elements $a,b\in \mathcal{M}$. 
+We view $a$ as a signal and $b$ as
+a noisy perturbation 
+in the sense that the noisy  element
+is represented as $P(a,b)$ 
+where
+ $P\in\mathbb{C}\,\langle X,Y\rangle$ 
+ a self-adjoint polynomial.
+ Our goal is to
+recover the signal $a$ as a function of this noisy element.
+ We observe that
+$\E[a|P(a,b)]$ is the best approximation with respect to
+the $L^2$-distance, i.e.,
+$\lVert a-\E[a|P(a,b)]\rVert_2\leq \lVert a-g(P(a,b))\rVert_2$ 
+among all bounded
 Borel functions $g$. We will work with a slightly more general problem and we
 will consider $\E[f(a)|P(a,b)]$. The crucial observation from \cite{FevrierNicaSzpojankowski:2024} is that $c$-freeness provides a framework to find $\E[f(a)|P(a,b)]$. Fix a non-negative function $f$ such that $\psi(f(a))=1$ and define a new state $\varphi(c)=\psi(f(a)c)$. The main observations from \cite{FevrierNicaSzpojankowski:2024} are the following:
 \begin{enumerate}[label=\arabic*.]
@@ -2631,7 +2646,7 @@ where the latter equality follows from the fact that $b$ has the Bernoulli
 distribution.
 As a consequence $F_Y^{\varphi}=F_Y$ as well.
 
-Since $a$ was assumed to be the standard semicircular element, its moment
+Since $a$ was assumed to be a standard semicircular element, its moment
 generating function satisfies the equation
 \[
   M_X^{\psi}(z)=z^2 M_X^{\psi}(z)^2+1
@@ -2673,14 +2688,14 @@ $\sqrt{z^2-8}\sim z$ as $z\to\infty$.
 Stieltjes inversion formula and a direct calculation gives 
 \[
   d\mu^{\varphi}_{i[a,b]}(t)=-\frac{1}{\pi}\frac{(2+\tilde{\eta}_X(s)^2)\sqrt{8-t^2}}{2\tilde{\eta}_X(s)^2
-    t^2-2(\tilde{\eta}_X(s)^2+2)^2}.
+    t^2-2(\tilde{\eta}_X(s)^2+2)^2}\,dt.
 \]
 
 Since it is well known that the distribution of the commutator of a semicircular
 variable and a Bernoulli variable is equal to the free convolution of two
 semicircle distributions of variance one
 (see, e.g., the discussion in \cite[Example~3.12]{HaagerupLarsen} or \cite{NicaSpeicher:1998:commutator} for a general derivation of the distribution of the commutator in free variables),
-we obtain the density $\tfrac{1}{4 \pi}\sqrt{8-t^2}$.
+we obtain the density $\tfrac{1}{4 \pi}\sqrt{8-t^2}$ with respect to $\psi$.
 We finally obtain the Radon-Nikodym derivative and the conditional expectation
 \[h(t)=M_a^\psi(s)\frac{d\mu^{\varphi}_{i[a,b]}}{d\mu^{\psi}_{i[a,b]}}\,(t)=\frac{2(2+\tilde{\eta}_X(s)^2)}{(1-s\tilde{\eta}_X(s))\left((2+\tilde{\eta}_X(s)^2)^2-\tilde{\eta}_X(s)^2 t^2\right)}.\]
 Extracting the first few coefficients from the generating function we obtain
@@ -2699,7 +2714,7 @@ It turns out that after some modifications the algebraic machinery from
 and we obtain projections onto subalgebras which formally
 act like conditional expectations,
 but lack important analytic properties like positivity.
-Yet they are useful for practical computations and as an example
+Yet they can be useful for practical computations and as an example
 in Section~\ref{sec:sigmatransform} we recompute the
 $c$-free analog of the $\Sigma$-transform  from \cite{PopaWang:2011:multiplicative}
 by purely algebraic means.
@@ -3684,7 +3699,7 @@ and is the key to the proof of the preceding theorem.
   \emph{Case $Y$}:
   Let $W$ be a word starting in $Y$ and assume
   $\rdelta_XW=\sum  W_i^{(1)}\otimes W_i^{(2)}$ (or zero if $W\in \IC\langle Y\rangle$).
-  By Leibniz' rule,
+  By the Leibniz rule,
   $$
   \rdelta_XWX=\sum  W_i^{(1)}\otimes W_i^{(2)}X + W\otimes X.
   $$
@@ -3783,7 +3798,10 @@ E_X^\psi[WX] +
     \\
     &= \epsilon_0(W) + X\E^\psi_X[L_XW].
   \end{align*}
-  Since $ \bigl(\bubbetas{\varphi}{X}\otimes(\rE^\varphi_X-\IE_X^\psi)\bigr)[\rdelta_YW] =0$ when $W$ is a monomial starting with $Y$, we get that \eqref{eq:rEphiX[XW]:rec} also holds for any $W\in \alg{M}$. Finally, we can combine the above equations so that, for any $W\in \alg{M}$ we conclude that
+  Since $
+  \bigl(\bubbetas{\varphi}{X}\otimes(\rE^\varphi_X-\IE_X^\psi)\bigr)[\rdelta_YW]
+  =0$ when $W$ is a monomial starting with $Y$, it follows that
+  \eqref{eq:rEphiX[XW]:rec} holds for every $W\in \alg{M}$. Finally, we can combine the above equations so that, for every $W\in \alg{M}$ we conclude that
   \begin{align*}
     \rE^\varphi_X[W]
     % &= \bubbetas{\varphi}{Y}(w)
@@ -3890,7 +3908,7 @@ The last theorem of this section generalizes Proposition~\ref{prop:6.13} to the 
   v$, where $$\bPsi=\bPsi(z) = (I-z(AX+BY))^{-1},$$ with $A=A(z),B=B(z)\in
   M_N(\mathbb{C}[z])$
   and $u,v\in \mathbb{C}^N$.
-  Then
+  Then the right quasi-conditional expectation is
   \begin{equation}
       \label{eq:AX+BY:rEphiX[Psi]=AFX} 
     \rE_X^\varphi[\bPsi]
@@ -4467,7 +4485,7 @@ by purely algebraic means.
                    &= \bPsi\otimes(\bPsi-1)
   \end{align*}
   % \subsubsection{$\rE^\varphi_X[\bPsi]$}
-  Using resolvent identity in \eqref{eq:ResolventMult}, we can resort to the simpler recurrence
+  Using the resolvent identity in \eqref{eq:ResolventMult}, we can resort to the simpler recurrence
   \eqref{eq:rEphiX[XW]:rec} in Theorem~\ref{thm:rEphi:recurrence} and obtain
   \begin{align*}
     \rE^\varphi_X[\bPsi]
@@ -4489,11 +4507,13 @@ by purely algebraic means.
     \bigl(
     \rE^\varphi_X[Y\bPsi] - E^\psi_X[Y\bPsi]
     \bigr)
+    .
   \end{equation}
   % \subsubsection{$\rE^\varphi_X[Y\bPsi]$}
   The recurrence
   \eqref{eq:rEphiX[YW]:rec}
-  for $\rE^\varphi_X[Y\bPsi]$ in Theorem~\ref{thm:rEphi:recurrence} is identical to the one \eqref{eq:condexprec}  for  $E^\psi_X[Y\bPsi]$. This means:
+  for $\rE^\varphi_X[Y\bPsi]$ in Theorem~\ref{thm:rEphi:recurrence} is
+  identical to the one \eqref{eq:condexprec}  for  $E^\psi_X[Y\bPsi]$ and thus
   \begin{align}
     \rE^\varphi_X[Y\bPsi]\nonumber
     &= \bbetas{\varphi}{Y}(Y\bPsi) + z\bbetas{\varphi}{Y}(Y\bPsi)\rE^\varphi_X[XY\bPsi]\\
@@ -4530,6 +4550,7 @@ by purely algebraic means.
       1-z\bbetas{\varphi}{X}(\bPsi X)     \bbetas{\varphi}{Y}(Y\bPsi)
     }
     E^\psi_X[\bPsi]
+    .
   \end{equation}
   % subsubsection{$\rE^\psi_X[\bPsi]$}
   Now, we look at the factor $\E_X^\psi[\bPsi]$ in the right-hand side of the above equation. The free recurrence \eqref{eq:condexprec} together
@@ -4621,7 +4642,9 @@ by purely algebraic means.
       1-z\bbetas{\varphi}{X}(\bPsi X)     \bbetas{\varphi}{Y}(Y\bPsi)
       }
       M_X^\varphi(z\bbetas{\psi}{Y}(Y\bPsi))\\
-    &= \frac{1-z\tilde{\eta}^\varphi_X(\omega_X(z))\frac{\omega_X(z)}{z}
+    &= \frac{1-z\tilde{\eta}^\varphi_X(\omega_X(z))
+              %\frac{\omega_X(z)}{z}
+      \,\omega_X(z)/z
       }{
       1- z\tilde{\eta}^\varphi_X(\omega_X(z))\tilde{\eta}^\varphi_Y(\omega_Y(z))
       }
@@ -4684,7 +4707,7 @@ by purely algebraic means.
 
 
 \subsection*{AI statement}
-No AI technology was used in any stage of this work.
+No AI technology was used at any stage of this work.
 
 \subsection*{Acknowledgements}
 We would like to thank the anonymous referee for a careful reading of the manuscript and for valuable comments and suggestions.
@@ -4716,7 +4739,8 @@ KSz: This research was funded in part by National Science Centre, Poland WEAVE-U
 
 \normalsize
 
-\bibliographystyle{amsalpha}
+% \bibliographystyle{alphaabbrv}
+\bibliographystyle{amsalphabbr}
 
 \bibliography{freeintegral}
 \end{document}
